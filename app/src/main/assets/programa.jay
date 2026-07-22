@@ -1,6 +1,6 @@
 printjay("Prueba de operacion matematica");
 varjay intjay x = 100;
-varjay intjay y = 20;
+varjay intjay y = 2555;
 varjay intjay suma = x + y;
 printjay(x + " + " + y + " = " + suma);
 printjay("El total de la suma es: " + suma);

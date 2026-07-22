@@ -5,5 +5,6 @@ enum class TipoDato {
     FLOATJAY,
     STRINGJAY,
     BOOLEAN,
+    NULLJAY,
     DESCONOCIDO
 }
