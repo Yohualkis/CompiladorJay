@@ -76,19 +76,30 @@ fun compilar(
     log(parser.tablaSimbolos.imprimir())
 
     val todosErrores = lexico.errores + parser.errores
-    if (todosErrores.isEmpty()) {
+    val exitoso = todosErrores.isEmpty()
+
+    // Todo-o-nada: si el programa tiene aunque sea un error (lexico,
+    // sintactico o semantico), se considera RECHAZADO por completo. En ese
+    // caso no se le muestra al usuario ni la salida que llego a producirse
+    // ni la tabla de simbolos parcial, porque esa "salida" no corresponde a
+    // un programa valido: mostrarla daria la impresion de que algo se
+    // ejecuto correctamente cuando en realidad la compilacion fallo. El
+    // detalle interno completo (con la salida parcial y la tabla parcial)
+    // se sigue mandando a Logcat arriba, para quien quiera depurar.
+    if (exitoso) {
         log("")
         log("  [OK] PROGRAMA ACEPTADO - Sin errores.")
     } else {
         log("")
         log("  [XX] PROGRAMA RECHAZADO - Errores encontrados:")
         todosErrores.forEach { log("    >> $it") }
+        log("  (la salida y la tabla de simbolos no se muestran en pantalla porque el programa fue rechazado)")
     }
 
     return ResultadoCompilacion(
-        exitoso = todosErrores.isEmpty(),
-        salidaPrograma = salidaPrograma,
-        simbolos = parser.tablaSimbolos.listar(),
+        exitoso = exitoso,
+        salidaPrograma = if (exitoso) salidaPrograma else emptyList(),
+        simbolos = if (exitoso) parser.tablaSimbolos.listar() else emptyList(),
         errores = todosErrores
     )
 }

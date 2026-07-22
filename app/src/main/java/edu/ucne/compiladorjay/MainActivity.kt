@@ -130,9 +130,9 @@ fun PantallaCompilador(modifier: Modifier = Modifier, codigoInicial: String) {
                 TarjetaErrores(errores = r.errores)
             }
 
-            TarjetaSalidaPrograma(lineas = r.salidaPrograma)
+            TarjetaSalidaPrograma(lineas = r.salidaPrograma, exitoso = r.exitoso)
 
-            TarjetaTablaSimbolos(simbolos = r.simbolos)
+            TarjetaTablaSimbolos(simbolos = r.simbolos, exitoso = r.exitoso)
 
             Spacer(modifier = Modifier.height(8.dp))
         }
@@ -280,7 +280,7 @@ private fun TarjetaErrores(errores: List<String>) {
 }
 
 @Composable
-private fun TarjetaSalidaPrograma(lineas: List<String>) {
+private fun TarjetaSalidaPrograma(lineas: List<String>, exitoso: Boolean) {
     Card(
         modifier = Modifier.fillMaxWidth(),
         shape = RoundedCornerShape(24.dp),
@@ -298,7 +298,10 @@ private fun TarjetaSalidaPrograma(lineas: List<String>) {
 
             if (lineas.isEmpty()) {
                 Text(
-                    text = "Este programa no generó salida (no se usó printjay).",
+                    text = if (exitoso)
+                        "Este programa no generó salida (no se usó printjay)."
+                    else
+                        "No se muestra salida: el programa tiene errores y fue rechazado por completo.",
                     color = TextoSecundario,
                     style = MaterialTheme.typography.bodySmall
                 )
@@ -320,7 +323,7 @@ private fun TarjetaSalidaPrograma(lineas: List<String>) {
 }
 
 @Composable
-private fun TarjetaTablaSimbolos(simbolos: List<Simbolo>) {
+private fun TarjetaTablaSimbolos(simbolos: List<Simbolo>, exitoso: Boolean) {
     Card(
         modifier = Modifier.fillMaxWidth(),
         shape = RoundedCornerShape(24.dp),
@@ -338,7 +341,10 @@ private fun TarjetaTablaSimbolos(simbolos: List<Simbolo>) {
 
             if (simbolos.isEmpty()) {
                 Text(
-                    text = "No hay variables declaradas todavía.",
+                    text = if (exitoso)
+                        "No hay variables declaradas todavía."
+                    else
+                        "No se muestra la tabla: el programa tiene errores y fue rechazado por completo.",
                     color = TextoSecundario,
                     style = MaterialTheme.typography.bodySmall
                 )
