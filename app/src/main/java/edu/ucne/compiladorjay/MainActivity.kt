@@ -57,7 +57,9 @@ class MainActivity : ComponentActivity() {
             CompiladorJayTheme {
                 Scaffold(
                     modifier = Modifier.fillMaxSize()
-                ) { }
+                ) { it ->
+                    it
+                }
             }
         }
     }
